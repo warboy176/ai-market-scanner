@@ -1,0 +1,24 @@
+{
+  "_label": "SAMPLE DATA - curated by hand, not auto-matched. Each entry claims the same real-world question is listed on both Kalshi and Polymarket, with their own independent YES/NO pricing.",
+  "captured": "2026-12-01T00:00:00Z",
+  "event_pairs": [
+    {
+      "event_id": "fed-jan-cut",
+      "title": "Will the Fed cut rates at the January meeting?",
+      "kalshi": {"market_id": "FED-JAN-CUT", "yes_ask": 0.61, "no_ask": 0.42},
+      "polymarket": {"market_id": "poly-fed-jan-cut", "yes_ask": 0.56, "no_ask": 0.35}
+    },
+    {
+      "event_id": "recession-2027",
+      "title": "Will the US declare a recession in 2027?",
+      "kalshi": {"market_id": "RECESSION-2027", "yes_ask": 0.15, "no_ask": 0.80},
+      "polymarket": {"market_id": "poly-recession-2027", "yes_ask": 0.22, "no_ask": 0.71}
+    },
+    {
+      "event_id": "lakers-title",
+      "title": "Will the Lakers win the 2027 NBA title?",
+      "kalshi": {"market_id": "LAKERS-TITLE", "yes_ask": 0.40, "no_ask": 0.63},
+      "polymarket": {"market_id": "poly-lakers-title", "yes_ask": 0.42, "no_ask": 0.61}
+    }
+  ]
+}

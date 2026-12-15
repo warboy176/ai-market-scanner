@@ -1,0 +1,34 @@
+{
+  "_label": "SAMPLE DATA - not live. A frozen snapshot used when a platform is unreachable and by selftest.py.",
+  "captured": "2026-12-01T00:00:00Z",
+  "markets": [
+    {
+      "platform": "kalshi",
+      "market_id": "FED-DEC-CUT",
+      "title": "Fed cuts rates in December",
+      "yes_ask": 0.58,
+      "no_ask": 0.46
+    },
+    {
+      "platform": "polymarket",
+      "market_id": "poly-123-lakers-title",
+      "title": "Lakers win the 2027 NBA title",
+      "yes_ask": 0.41,
+      "no_ask": 0.52
+    },
+    {
+      "platform": "kalshi",
+      "market_id": "CPI-JAN-HIGH",
+      "title": "CPI above 3% in January",
+      "yes_ask": 0.50,
+      "no_ask": 0.50
+    },
+    {
+      "platform": "polymarket",
+      "market_id": "poly-456-recession-2027",
+      "title": "US recession declared in 2027",
+      "yes_ask": 0.12,
+      "no_ask": 0.83
+    }
+  ]
+}
