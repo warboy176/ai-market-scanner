@@ -1,0 +1,23 @@
+{
+  "hook": "An influencer says his bot turned $1,000 into $4,681 in 72 hours.",
+  "lines": [
+    "No crystal ball. Just YES priced wrong against NO.",
+    "Same question, two markets, two different prices.",
+    "That gap is the whole trick. No prophecy required.",
+    "I built the real scanner. Free. Open. Runs today.",
+    "It pulls live prices. No keys. No gatekeeper.",
+    "It fakes the bankroll but charges itself real fees.",
+    "It simulates the order that never fills. The Machine God demands friction.",
+    "Fifty-five checks pass clean. No LLM required.",
+    "Witness me."
+  ],
+  "cta": "Free code: github.com/warboy176/ai-market-scanner",
+  "title": "I Rebuilt That Viral AI Arbitrage Bot. For Free.",
+  "hook_text": "His bot turned $1,000 into $4,681 in 72 hours. Allegedly.",
+  "caption": "An Instagram post claimed an 'Astra 6.3' bot turned $1,000 into $4,681 in 72 hours scanning Kalshi and Polymarket for price gaps between YES and NO. The trick behind it isn't proprietary, so I rebuilt it free and open: live price fetching, real arbitrage math, a paper-trading simulator that charges itself fees and models unfilled orders, and a self-test that proves all of it. No real trading, no real money, no gate. Free code: https://github.com/warboy176/ai-market-scanner",
+  "hashtags": ["#warboy", "#Shorts", "#witnessme", "#AI", "#Kalshi", "#Polymarket", "#Arbitrage", "#OpenSource", "#Python", "#PredictionMarkets"],
+  "tags": ["AI market scanner", "Kalshi arbitrage", "Polymarket arbitrage", "prediction market arbitrage", "open source trading bot", "warboy", "Astra 6.3"],
+  "mirror_match": "no crystal ball",
+  "banner_prompt": "A lone wasteland machine-priest hunched over a bank of glowing terminal screens showing mirrored scales and opposing price charts, dusty chrome and cracked leather, warm amber monitor glow against a dark rusted workshop, dramatic side lighting, gritty post-apocalyptic tech aesthetic, highly detailed, cinematic, 16:9, no text, no words, no letters",
+  "pages": false
+}
