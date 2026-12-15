@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-market-scanner — Finds price gaps between YES and NO on prediction…</title>
+<meta name="description" content="Finds price gaps between YES and NO on prediction markets, and paper-trades them with fake money.">
+<link rel="canonical" href="https://warboy176.github.io/ai-market-scanner/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="warboy176">
+<meta name="keywords" content="ai, arbitrage, kalshi, llm, ollama, paper-trading, polymarket, predictionmarkets, python">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="warboy176 projects">
+<meta property="og:title" content="ai-market-scanner — Finds price gaps between YES and NO on prediction…">
+<meta property="og:description" content="Finds price gaps between YES and NO on prediction markets, and paper-trades them with fake money.">
+<meta property="og:url" content="https://warboy176.github.io/ai-market-scanner/">
+<meta property="og:image" content="https://warboy176.github.io/ai-market-scanner/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ai-market-scanner — Finds price gaps between YES and NO on prediction…">
+<meta name="twitter:description" content="Finds price gaps between YES and NO on prediction markets, and paper-trades them with fake money.">
+<meta name="twitter:image" content="https://warboy176.github.io/ai-market-scanner/cover.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "ai-market-scanner", "description": "Finds price gaps between YES and NO on prediction markets, and paper-trades them with fake money.", "url": "https://warboy176.github.io/ai-market-scanner/", "codeRepository": "https://github.com/warboy176/ai-market-scanner", "author": {"@type": "Person", "name": "warboy176", "url": "https://github.com/warboy176"}, "keywords": "ai, arbitrage, kalshi, llm, ollama, paper-trading, polymarket, predictionmarkets, python", "image": "https://warboy176.github.io/ai-market-scanner/cover.png"}</script>
+<style>:root{--bg:#fbfbfa;--fg:#1d2125;--muted:#5b636b;--line:#e3e5e8;--card:#ffffff;--accent:#1f6f5c;--code:#f2f3f4}
+@media (prefers-color-scheme: dark){:root{--bg:#121416;--fg:#e6e8ea;--muted:#a2a9b0;--line:#2a2f34;--card:#1a1d20;--accent:#6fd3b8;--code:#1e2226}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.top nav{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top nav a{text-decoration:none}
+.top nav span{color:var(--muted);font-weight:500}
+main{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+.hero h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;margin:0 0 10px}
+.lede{font-size:1.12rem;color:var(--muted);margin:0 0 18px}
+.btn{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font-weight:600;margin:0 8px 8px 0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.readme{margin-top:26px;border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+.readme img{max-width:100%;height:auto}
+.readme h2{margin-top:2em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+.readme pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;line-height:1.45}
+.readme code{background:var(--code);padding:.1em .35em;border-radius:4px;font-size:.9em}.readme pre code{padding:0;background:none}
+.readme table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+.readme th,.readme td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.readme blockquote{margin:0;padding:0 14px;border-left:4px solid var(--line);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 16px;text-align:center;color:var(--muted);font-size:.92rem}
+footer a{margin:0 6px}</style>
+</head>
+<body>
+<header class="top"><nav><a href="https://warboy176.github.io/">warboy176</a> <span>/ ai-market-scanner</span></nav><a class="btn" href="https://github.com/warboy176/ai-market-scanner">GitHub</a></header>
+<main>
+<section class="hero">
+<h1>ai-market-scanner</h1>
+<p class="lede">His bot turned $1,000 into $4,681 in 72 hours. Allegedly.</p>
+<p><a class="btn primary" href="https://github.com/warboy176/ai-market-scanner">View the source on GitHub</a><a class="btn" href="https://warboy176.github.io/">All warboy176 projects</a></p>
+</section>
+<article class="readme">
+<p><img src="cover.png" alt="ai-market-scanner" width="100%"></p>
+
+<p><strong>Finds price gaps between YES and NO on prediction markets, and paper-trades them with fake money.</strong></p>
+<p>An Instagram post made the rounds claiming a bot called "Astra 6.3" turned $1,000 into $4,681 in 72 hours by scanning
+Kalshi and Polymarket for pricing gaps between opposing outcomes, instead of predicting market direction. That's a
+real trading idea — prediction-market arbitrage — and the idea doesn't need a paid product or a mystery model behind
+it. This is the open, runnable version: it finds the real gaps, charges itself real fees, simulates real order-fill
+risk, and never touches a real dollar.</p>
+<h2>What it does</h2>
+<ul>
+<li>Pulls live, keyless market data from Polymarket's public Gamma API and a handful of Kalshi's public market series
+  (Fed rate decisions, CPI, daily weather, BTC range, NFL), falling back to a bundled sample snapshot if either is
+  unreachable.</li>
+<li>Scans for two kinds of opposing-outcome mispricing:</li>
+<li><strong>intramarket</strong>: one market's own YES ask + NO ask priced below $1 combined.</li>
+<li><strong>crossplatform</strong>: the same real-world question listed on both Kalshi and Polymarket (from a small, hand-curated
+    sample list — see "honest limits" below), where buying YES on one and NO on the other costs less than $1 combined.</li>
+<li>Runs every flagged gap through a paper-trading simulator against a simulated bankroll: charges a trading fee on
+  every leg, and — with a configurable probability — simulates the second leg of a pair failing to fill, which turns
+  a "guaranteed" edge into a real loss.</li>
+<li>Prints a report of what it found and what the simulated money did.</li>
+</ul>
+<h2>Run it</h2>
+<pre><code>pip install -r requirements.txt
+python3 main.py                 # live data where possible, sample data as fallback
+python3 main.py --offline       # bundled sample data only, no network
+python3 main.py --seed 42       # fix the RNG so the simulated run is reproducible
+python3 selftest.py             # offline, deterministic, proves the math and the simulator
+</code></pre>
+<h2>What it is not</h2>
+<ul>
+<li>Not a trading bot. It never places an order on Kalshi, Polymarket, or anywhere else — there is no code path that
+  can touch a real account.</li>
+<li>Not "Astra 6.3," not a clone of anyone's proprietary system, and not a prediction model. It doesn't guess which way
+  a market moves; it only compares prices that are already public.</li>
+<li>Not a performance claim generator. There are no profit numbers in this README because none of this touches real
+  money — the simulator's output depends on the fee rate and fill-risk settings you choose.</li>
+<li>Not financial advice.</li>
+</ul>
+<h2>The honest limits</h2>
+<ul>
+<li><strong>Cross-platform matching is hand-curated, not live.</strong> Matching "the same question" across two differently-worded,
+  differently-structured exchanges is a hard NLP problem. This ships with a small sample list of matched events
+  (<code>data/sample_event_pairs.json</code>) to demonstrate the math; it does not auto-discover new matches from the live feeds.</li>
+<li><strong>Kalshi's full market feed is mostly noise.</strong> The unfiltered listing is dominated by thousands of auto-generated
+  multivariate combo markets with placeholder pricing. This scanner only queries a handful of named, evergreen series
+  to avoid that; it will miss real opportunities outside those series.</li>
+<li><strong>The fee and fill-risk numbers are configurable stand-ins</strong>, not live, per-market numbers pulled from either
+  exchange. Real fee schedules vary by market and change over time.</li>
+<li><strong>Ask-price spreads can be wide or stale</strong> on thin markets, which can look like an "opportunity" that was never
+  really tradable at that price. The scanner doesn't check order-book depth.</li>
+<li>A gap existing for a moment doesn't mean it survives the time it takes to place two orders on two different
+  platforms — that's exactly what the fill-risk simulation is modeling.</li>
+</ul>
+<h2>How it fits together</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>CLI entry point: wires the fetch, scan, simulate, and report steps together.</td>
+</tr>
+<tr>
+<td><code>config.py</code></td>
+<td>All the tunables — fees, fill-risk, bankroll, endpoints — in one place.</td>
+</tr>
+<tr>
+<td><code>market_client.py</code></td>
+<td>Fetches live market data from Polymarket and Kalshi, or loads the bundled sample.</td>
+</tr>
+<tr>
+<td><code>scanner.py</code></td>
+<td>The arbitrage math: finds intramarket and crossplatform opposing-outcome gaps.</td>
+</tr>
+<tr>
+<td><code>simulator.py</code></td>
+<td>Paper-trades flagged gaps against a simulated bankroll, with fees and fill risk.</td>
+</tr>
+<tr>
+<td><code>reporter.py</code></td>
+<td>Builds the printed report; optionally adds a short LLM narrative on top.</td>
+</tr>
+<tr>
+<td><code>data/sample_markets.json</code></td>
+<td>Frozen sample intramarket snapshot, used offline and by <code>selftest.py</code>.</td>
+</tr>
+<tr>
+<td><code>data/sample_event_pairs.json</code></td>
+<td>Hand-curated cross-platform event matches, used for the crossplatform demo.</td>
+</tr>
+<tr>
+<td><code>selftest.py</code></td>
+<td>Proves the scanner math and the simulator work, offline, with no network or LLM calls.</td>
+</tr>
+</tbody>
+</table>
+<p>Built by Warboy. Free, and it stays free.</p>
+</article>
+</main>
+<footer><a href="https://github.com/warboy176/ai-market-scanner">warboy176/ai-market-scanner on GitHub</a>&middot;<a href="https://warboy176.github.io/">All projects</a>&middot;<a href="https://github.com/warboy176">GitHub profile</a></footer>
+</body>
+</html>
